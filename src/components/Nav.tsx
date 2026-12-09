@@ -28,7 +28,7 @@ export default function Nav() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <a href="#top" className="flex items-center gap-2 text-[15px] font-medium tracking-tight">
-          <LogoMark className="size-6" />
+          <LogoMark className="h-6 w-auto" />
           EasyMouse
         </a>
         <ul className="hidden items-center gap-7 text-[13px] text-mist/80 md:flex">

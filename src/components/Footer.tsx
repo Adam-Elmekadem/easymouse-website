@@ -22,7 +22,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/5">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-10 text-sm text-mist/50 sm:flex-row">
-        <span className="flex items-center gap-2 text-white/80"><LogoMark className="size-5" /> EasyMouse</span>
+        <span className="flex items-center gap-2 text-white/80"><LogoMark className="h-5 w-auto" /> EasyMouse</span>
         <nav className="flex gap-6">
           <a href="#features" className="hover:text-white">Features</a>
           <a href="#builds" className="hover:text-white">Downloads</a>

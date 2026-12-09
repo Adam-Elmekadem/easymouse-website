@@ -3,17 +3,10 @@ import type { SVGProps } from "react";
 type P = SVGProps<SVGSVGElement>;
 const base = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
-export const LogoMark = (p: P) => (
-  <svg viewBox="0 0 32 32" {...p}>
-    <defs>
-      <linearGradient id="lm" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#6f9bff" />
-        <stop offset="1" stopColor="#a78bfa" />
-      </linearGradient>
-    </defs>
-    <rect x="8" y="3" width="16" height="26" rx="8" fill="none" stroke="url(#lm)" strokeWidth="2.2" />
-    <path d="M16 8v5" stroke="url(#lm)" strokeWidth="2.2" strokeLinecap="round" />
-  </svg>
+// The EasyMouse mark from the brand logo (public/logo.svg holds the full logo with the wordmark).
+export const LogoMark = ({ className }: { className?: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src="/logo-mark.svg" alt="" aria-hidden="true" className={className} />
 );
 export const Cursor = (p: P) => (
   <svg viewBox="0 0 24 24" {...p}><path d="M4 3l16 7-7 2.2L10.6 20z" fill="currentColor" /></svg>
