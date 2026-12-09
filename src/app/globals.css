@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #04050d;
+  --color-night: #070a1c;
+  --color-navy: #0b1440;
+  --color-navy-2: #12205e;
+  --color-blue: #2f6bff;
+  --color-blue-soft: #6f9bff;
+  --color-sky: #9cc0ff;
+  --color-violet: #7c4dff;
+  --color-violet-soft: #a78bfa;
+  --color-mist: #c9d3f2;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+html { background: var(--color-ink); color-scheme: dark; scroll-behavior: smooth; }
+body { background: var(--color-ink); color: #eef2ff; overflow-x: clip; }
+
+::selection { background: color-mix(in oklab, var(--color-violet) 60%, transparent); }
+
+@utility glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025));
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 20px 60px -20px rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(18px);
+}
+
+@utility text-gradient {
+  background: linear-gradient(90deg, var(--color-blue-soft), var(--color-violet-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
