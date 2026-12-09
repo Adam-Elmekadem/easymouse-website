@@ -39,10 +39,10 @@ export const releases: Release[] = [
       {
         platform: "android",
         label: "Android app",
-        requirement: "Android 8.0 or later",
+        requirement: "Android 7.0 or later",
         file: null,
-        size: null,
-        sha256: null,
+        size: "73.9 MB",
+        sha256: "45984874bbf872eba29bd71b24e6c8d2c8e09ebde27f19e13fc00b1e7afb8fc8",
       },
       {
         platform: "windows",
