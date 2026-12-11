@@ -4,15 +4,15 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
-import { Bolt, QR, Shield } from "./Icons";
+import { CloudOff, Hash, QR } from "./Icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
   { icon: QR, value: 1, suffix: " scan", label: "to pair your phone with your PC" },
-  { icon: Bolt, value: 60, suffix: " Hz", label: "touch updates while your finger moves" },
-  { icon: Shield, value: 100, suffix: "%", label: "local network only, always encrypted" },
-];
+  { icon: Hash, value: 6, suffix: " digits", label: "to type instead, if your camera can't scan" },
+  { icon: CloudOff, value: 0, suffix: " servers", label: "in between: it stays on your Wi-Fi, encrypted" },
+]
 
 export default function Stats() {
   const ref = useRef<HTMLElement>(null);

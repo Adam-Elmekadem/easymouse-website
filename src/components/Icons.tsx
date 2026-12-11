@@ -1,54 +1,41 @@
-import type { SVGProps } from "react";
-
-type P = SVGProps<SVGSVGElement>;
-const base = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+// Icons: Lucide (same set as the EasyMouse app), re-exported under the names the site uses.
+export {
+  ArrowRight as Arrow,
+  SendHorizontal as Send,
+  Touchpad,
+  Presentation as Slides,
+  Keyboard,
+  QrCode as QR,
+  Wifi,
+  ShieldCheck as Shield,
+  Download,
+  Check,
+  Clock,
+  Archive,
+  ChevronDown as Chevron,
+  Hash,
+  CloudOff,
+  ScanLine,
+} from "lucide-react";
 
 // The EasyMouse mark from the brand logo (public/logo.svg holds the full logo with the wordmark).
 export const LogoMark = ({ className }: { className?: string }) => (
   // eslint-disable-next-line @next/next/no-img-element
   <img src="/logo-mark.svg" alt="" aria-hidden="true" className={className} />
 );
-export const Cursor = (p: P) => (
-  <svg viewBox="0 0 24 24" {...p}><path d="M4 3l16 7-7 2.2L10.6 20z" fill="currentColor" /></svg>
+
+type BrandProps = { className?: string };
+
+// Official Android robot mark (path from Simple Icons, CC0).
+export const Android = ({ className }: BrandProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Android" className={className}>
+    <path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z" />
+  </svg>
 );
-export const Arrow = (p: P) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+
+// Official Windows 11 mark: four equal squares.
+export const Windows = ({ className }: BrandProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Windows" className={className}>
+    <path d="M0 0h11.377v11.377H0zM12.623 0H24v11.377H12.623zM0 12.623h11.377V24H0zM12.623 12.623H24V24H12.623z" />
+  </svg>
 );
-export const Send = (p: P) => (
-  <svg viewBox="0 0 24 24" {...p}><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor" /></svg>
-);
-export const Plus = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="M12 5v14M5 12h14" /></svg>);
-export const Touchpad = (p: P) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}><rect x="3" y="4" width="18" height="13" rx="3" /><path d="M3 13h18M12 13v4" /></svg>
-);
-export const Slides = (p: P) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M12 16v4M8 20h8M10 8.5l4 1.5-4 1.5z" /></svg>
-);
-export const Keyboard = (p: P) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}><rect x="2.5" y="6" width="19" height="12" rx="2.5" /><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14h8" /></svg>
-);
-export const QR = (p: P) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}><rect x="3.5" y="3.5" width="6" height="6" rx="1" /><rect x="14.5" y="3.5" width="6" height="6" rx="1" /><rect x="3.5" y="14.5" width="6" height="6" rx="1" /><path d="M14.5 14.5h2.5v2.5M20.5 14.5v.01M14.5 20.5h6v-3" /></svg>
-);
-export const Wifi = (p: P) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a4.7 4.7 0 0 1 6.4 0M12 19.5h.01" /></svg>
-);
-export const Bluetooth = (p: P) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}><path d="M7 7l10 10-5 4V3l5 4L7 17" /></svg>
-);
-export const Shield = (p: P) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
-);
-export const Bolt = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></svg>);
-export const Android = (p: P) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}><path d="M5 10a7 7 0 0 1 14 0v7H5zM7.5 4.5 9 6.5M16.5 4.5 15 6.5" /><path d="M9.5 10.5h.01M14.5 10.5h.01" /></svg>
-);
-export const Windows = (p: P) => (
-  <svg viewBox="0 0 24 24" {...p}><path fill="currentColor" d="M3 5.5l7.5-1v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z" /></svg>
-);
-export const Download = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>);
-export const Check = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>);
-export const Clock = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>);
-export const Archive = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><rect x="3" y="4" width="18" height="5" rx="1.5" /><path d="M5 9v10h14V9M10 13h4" /></svg>);
-export const Chevron = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="M6 9l6 6 6-6" /></svg>);
-export const Mic = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>);

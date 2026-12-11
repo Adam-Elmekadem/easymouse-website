@@ -90,17 +90,22 @@ function KeysDemo() {
 }
 
 function QRDemo() {
-  const cells = Array.from({ length: 64 }, (_, i) => ((i * 37) % 11) % 3 !== 0 || [0, 7, 56, 63].includes(i));
   return (
-    <div className="relative mx-auto mt-8 grid size-40 grid-cols-8 gap-1 rounded-2xl bg-white/[0.03] p-3 ring-1 ring-white/10">
-      {cells.map((on, i) => (
-        <span key={i} className={`rounded-[3px] ${on ? "bg-sky/70" : "bg-transparent"}`} />
-      ))}
-      <motion.span
-        className="absolute inset-x-2 h-0.5 bg-violet-soft shadow-[0_0_16px_#a78bfa]"
-        animate={{ top: ["10%", "90%", "10%"] }}
-        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-      />
+    <div className="mt-8 flex items-center gap-5">
+      <div className="relative shrink-0 overflow-hidden rounded-2xl ring-1 ring-white/10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/qr-download.svg" alt="QR code to the EasyMouse downloads page" className="block size-36" />
+        <motion.span
+          aria-hidden
+          className="absolute inset-x-2 h-0.5 rounded-full bg-violet-soft shadow-[0_0_16px_#a78bfa]"
+          animate={{ top: ["8%", "92%", "8%"] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </div>
+      <p className="text-sm leading-relaxed text-mist/60">
+        Scan this with your phone to open the downloads page.
+        Pairing works the same way, with the code the Windows companion shows.
+      </p>
     </div>
   );
 }

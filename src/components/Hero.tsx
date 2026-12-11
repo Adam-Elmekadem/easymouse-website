@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 import Starfield from "./Starfield";
-import { Arrow, Cursor, Keyboard, Mic, Plus, QR, Send, Slides, Touchpad, Shield } from "./Icons";
+import { Arrow, Keyboard, QR, Send, Slides, Touchpad, Shield } from "./Icons";
 import { latest } from "@/data/releases";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -42,20 +42,6 @@ function useTyping() {
     return () => clearTimeout(t);
   }, []);
   return text;
-}
-
-function FloatingTag({ label, className, delay, flip }: { label: string; className: string; delay: number; flip?: boolean }) {
-  return (
-    <motion.div
-      className={`pointer-events-none absolute hidden items-center gap-1 lg:flex ${className} ${flip ? "flex-row-reverse" : ""}`}
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1, y: [0, -10, 0], x: [0, 6, 0] }}
-      transition={{ opacity: { delay, duration: 0.6 }, scale: { delay, duration: 0.6 }, y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay }, x: { duration: 7, repeat: Infinity, ease: "easeInOut", delay } }}
-    >
-      <Cursor className={`size-4 text-sky ${flip ? "-scale-x-100" : ""}`} />
-      <span className="rounded-md border border-sky/30 bg-navy-2/70 px-2 py-0.5 text-[11px] text-sky backdrop-blur">{label}</span>
-    </motion.div>
-  );
 }
 
 const chips = [
@@ -95,9 +81,6 @@ export default function Hero() {
       </div>
       <div className="absolute inset-x-0 top-0 h-[560px]"><Starfield /></div>
 
-      <FloatingTag label="next slide →" className="left-[16%] top-[300px]" delay={1.2} flip />
-      <FloatingTag label="two-finger scroll" className="right-[14%] top-[330px]" delay={1.5} />
-
       <div className="hero-content relative mx-auto max-w-4xl px-5 text-center">
         <motion.a
           href="#changelog" variants={up} initial="hidden" animate="show" custom={0}
@@ -128,8 +111,7 @@ export default function Hero() {
             <span className="mr-0.5 h-5 w-px animate-pulse bg-sky" />
             <span className="truncate">{typed}</span>
           </div>
-          <div className="flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full text-mist/70"><Plus className="size-4" /></span>
+          <div className="flex items-center gap-1.5 overflow-x-auto px-2 pb-1">
             {chips.map(({ icon: I, label }) => (
               <span key={label} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/8 bg-white/5 px-2.5 py-1.5 text-[12px] text-mist">
                 <I className="size-3.5 text-blue-soft" /> {label}
@@ -138,7 +120,6 @@ export default function Hero() {
             <span className="ml-auto hidden shrink-0 items-center gap-1 text-[12px] text-mist/70 sm:inline-flex">
               <Shield className="size-3.5 text-violet-soft" /> Local &amp; encrypted
             </span>
-            <span className="hidden size-8 shrink-0 place-items-center text-mist/70 sm:grid"><Mic className="size-4" /></span>
             <a href="#builds" aria-label="Go to downloads"
               className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-blue to-violet text-white shadow-[0_0_24px_-4px_rgb(47_107_255/0.9)] transition hover:scale-105">
               <Send className="size-4" />

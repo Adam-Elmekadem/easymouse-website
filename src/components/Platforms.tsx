@@ -1,4 +1,4 @@
-import { Android, Bluetooth, QR, Shield, Slides, Windows, Wifi } from "./Icons";
+import { Android, QR, Shield, Slides, Windows, Wifi } from "./Icons";
 
 const items = [
   { icon: Android, label: "Android" },
@@ -7,7 +7,6 @@ const items = [
   { icon: QR, label: "QR pairing" },
   { icon: Slides, label: "Slides" },
   { icon: Shield, label: "Encrypted" },
-  { icon: Bluetooth, label: "Bluetooth" },
 ];
 
 export default function Platforms() {
