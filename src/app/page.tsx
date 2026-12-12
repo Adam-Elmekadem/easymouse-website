@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Platforms from "@/components/Platforms";
 import Stats from "@/components/Stats";
 import Features from "@/components/Features";
+import Screens from "@/components/Screens";
 import HowItWorks from "@/components/HowItWorks";
 import Builds from "@/components/Builds";
 import Changelog from "@/components/Changelog";
@@ -18,6 +19,7 @@ export default function Home() {
         <Platforms />
         <Stats />
         <Features />
+        <Screens />
         <HowItWorks />
         <Builds />
         <Changelog />

@@ -6,6 +6,7 @@ import { LogoMark } from "./Icons";
 
 const links = [
   { href: "#features", label: "Features" },
+  { href: "#screens", label: "Screens" },
   { href: "#how", label: "How it works" },
   { href: "#builds", label: "Downloads" },
   { href: "#changelog", label: "Changelog" },

@@ -24,9 +24,38 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "1.0.1",
+    date: "2026-12-12",
+    channel: "stable",
+    title: "Cleaner look",
+    notes: [
+      "Lucide icons across the phone and desktop apps",
+      "Intro and welcome screens show real EasyMouse screens",
+      "Cleaner glass cards without gradient blobs",
+    ],
+    builds: [
+      {
+        platform: "android",
+        label: "Android app",
+        requirement: "Android 7.0 or later",
+        file: "https://github.com/Adam-Elmekadem/easymouse-website/releases/download/v1.0.1/EasyMouse-Android-1.0.1.apk",
+        size: "74.5 MB",
+        sha256: "a36299963cda47824f75a991b4ae0c4e63673c5f2009be0f77c506af6254b741",
+      },
+      {
+        platform: "windows",
+        label: "Windows companion",
+        requirement: "Windows 10 or 11, 64-bit",
+        file: "https://github.com/Adam-Elmekadem/easymouse-website/releases/download/v1.0.1/EasyMouse-Windows-1.0.1.exe",
+        size: "65 MB",
+        sha256: "a75824a219a367dd4f0f873c63951fc1bed02ee0032a5a76e3c447288bd9e24e",
+      },
+    ],
+  },
+  {
     version: "1.0.0",
     date: "2026-12-09",
-    channel: "stable",
+    channel: "archived",
     title: "First release",
     notes: [
       "Touchpad: point, tap to click, two-finger scroll, right click",
